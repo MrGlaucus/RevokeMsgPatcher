@@ -50,7 +50,7 @@ namespace RevokeMsgPatcher.Modifier
         /// 操作版本号显示控件的内容和样式
         /// </summary>
         /// <param name="label">显示版本的控件</param>
-        public void SetVersionLabelAndCategoryCategories(Label label, Panel panel)
+        public virtual void SetVersionLabelAndCategoryCategories(Label label, Panel panel)
         {
             string version = GetVersion();
             // 补丁信息中是否都有对应的版本
@@ -287,7 +287,7 @@ namespace RevokeMsgPatcher.Modifier
         /// b.验证文件完整性，寻找对应的补丁信息
         /// </summary>
         /// <param name="categories">操作类型（防撤回或者多开等）,为空则是所有操作</param>
-        public void ValidateAndFindModifyInfo(List<string> categories)
+        public virtual void ValidateAndFindModifyInfo(List<string> categories)
         {
             // 寻找对应文件版本与SHA1的修改信息
             foreach (FileHexEditor editor in editors) // 多种文件
@@ -379,7 +379,7 @@ namespace RevokeMsgPatcher.Modifier
         /// 两种打补丁的方式：精准（指定位置替换）、通用（特征码替换）
         /// </summary>
         /// <returns></returns>
-        public bool Patch()
+        public virtual bool Patch()
         {
             // 首先验证文件修改器是否没问题
             if (editors.Count == 0)
@@ -394,6 +394,9 @@ namespace RevokeMsgPatcher.Modifier
                     throw new Exception("补丁安装失败，原因：文件修改器初始化失败！");
                 }
             }
+
+            // 打补丁前的准备工作（由子类按需重写）
+            BeforePatch();
 
             // 再备份所有文件
             foreach (FileHexEditor editor in editors)
@@ -449,7 +452,14 @@ namespace RevokeMsgPatcher.Modifier
             return true;
         }
 
-        public bool Restore()
+        /// <summary>
+        /// 打补丁前的准备工作，子类可重写
+        /// </summary>
+        public virtual void BeforePatch()
+        {
+        }
+
+        public virtual bool Restore()
         {
             if (BackupExists())
             {

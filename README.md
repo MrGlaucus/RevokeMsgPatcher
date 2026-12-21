@@ -55,6 +55,8 @@
 
 5. 点击防撤回。界面可能会出现一段时间的无响应，请耐心等待。**由于修改了微信的 WeChatWin.dll 文件、QQ/TIM的 IM.dll 文件，杀毒软件可能会弹出警告，放行即可。**
 
+6. 微信 4.0+ 还提供“自动下载原图/原视频”选项（基于 BetterWX 的“防止文件过期”功能）：勾选并安装补丁后，收到新的图片、视频消息时会自动下载原图、原视频并保存在微信自己的数据目录中。
+
 注意：微信/QQ/TIM更新之后要重新安装补丁！
 
 ## 💡致谢
@@ -63,7 +65,7 @@
 
 2.1 版本的 QQNTT 防撤回特征来自 [NTQQAntiRecall]( https://github.com/NapNeko/NTQQAntiRecall)
 
-微信4.0版本后的防撤回特征来自于 [BetterWX](https://github.com/zetaloop/BetterWX)
+微信4.0版本后的防撤回特征，以及自动下载原图/原视频（“防止文件过期”）功能来自于 [BetterWX](https://github.com/zetaloop/BetterWX)
 
 ## ❤️投喂
 

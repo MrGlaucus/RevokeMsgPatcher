@@ -87,6 +87,7 @@
     <Compile Include="Modifier\TIMModifier.cs" />
     <Compile Include="Modifier\WeixinModifier.cs" />
     <Compile Include="Modifier\WechatModifier.cs" />
+    <Compile Include="Utils\BetterWx.cs" />
     <Compile Include="Utils\ByteUtil.cs" />
     <Compile Include="Utils\Device.cs" />
     <Compile Include="Utils\FileUtil.cs" />
@@ -128,6 +129,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="icon.ico" />
+    <Content Include="betterwx.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
